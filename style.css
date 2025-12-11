@@ -1,0 +1,97 @@
+/* base */
+:root{
+  --primary:#0078d7;
+  --primary-dark:#005fa3;
+  --muted:#90caf9;
+  --bg: linear-gradient(135deg,#e3f2fd,#ffffff);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Poppins",sans-serif;
+  background:var(--bg);
+  color:#222;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* header */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:12px 20px;
+  background:var(--primary);
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:200;
+}
+.logo{font-weight:700}
+.nav{display:flex;gap:12px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-weight:600}
+.menu-icon{display:none;background:transparent;border:none;color:#fff;font-size:24px;cursor:pointer}
+
+/* filters */
+.filter-container{display:flex;justify-content:center;gap:8px;padding:22px}
+.filter-btn{
+  padding:10px 16px;border-radius:22px;border:none;background:var(--muted);cursor:pointer;
+  transition:all .25s;font-weight:600;color:#033;
+}
+.filter-btn.active, .filter-btn:hover{background:var(--primary);color:#fff}
+
+/* Uniform, perfectly aligned grid */
+.gallery {
+    display: grid;
+    padding: 20px;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* Force equal-size images for all categories */
+.gallery img {
+    width: 100%;
+    height: 200px;           /* ⭐ FIX: Same height for all images */
+    object-fit: cover;       /* Smooth crop */
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery img.hidden{
+  transform:scale(.98);
+  opacity:0;
+  pointer-events:none;
+  height:0;
+}
+
+/* lightbox */
+.lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.82);
+  align-items:center;
+  justify-content:center;
+  z-index:400;
+  padding:30px;
+}
+.lightbox img{max-width:90%;max-height:85%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.lightbox-close{
+  position:fixed;
+  top:22px;right:28px;
+  background:transparent;border:none;color:#fff;font-size:36px;cursor:pointer;
+}
+
+/* footer */
+footer{margin-top:auto;padding:18px;text-align:center;color:#333}
+
+/* responsive nav behaviour */
+@media (max-width:700px){
+  .nav{display:none;flex-direction:column;width:100%;padding:12px 20px}
+  .nav.open{display:flex}
+  .menu-icon{display:block}
+  header{padding:10px 16px}
+  .gallery img{height:180px}
+}
